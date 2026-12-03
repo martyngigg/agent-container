@@ -3,14 +3,8 @@ set -euo pipefail
 
 THIS_DIR=$( cd -- "$( dirname -- "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )
 
-AGENTS_MD=AGENTS.md
-MODELS_JSON=models.json
-SETTINGS_JSON=settings.json
-EXTENSIONS_DIR=extensions
 PI_IMAGE=pi-sandbox
-PI_AGENT_HOME=/home/pi/.pi/agent
-PI_AGENT_HOME_VOLUME=pi-agent-home
-
+PI_SESSIONS_VOLUME=pi-sessions
 GCLOUD_HOME="$HOME/.config/gcloud"
 BIFROST_KEY_FILE="$HOME/.config/bifrost/config"
 
@@ -62,6 +56,7 @@ main() {
       -e BIFROST_API_KEY
       -e GOOGLE_CLOUD_PROJECT
       -e GOOGLE_CLOUD_LOCATION
+      -v "$PI_SESSIONS_VOLUME:/home/pi/.pi/agent-sessions"
       -v "$GCLOUD_HOME:/home/pi/.config/gcloud:ro"
     )
 

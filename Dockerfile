@@ -30,12 +30,17 @@ WORKDIR /home/pi
 ENV NPM_CONFIG_PREFIX=/home/pi/.npm-global
 ENV NODE_PATH=${NPM_CONFIG_PREFIX}/lib/node_modules
 ENV PATH=${NPM_CONFIG_PREFIX}/bin:${PATH}
+ENV PI_CODING_AGENT_SESSION_DIR=/home/pi/.pi/agent-sessions
 
 # Create required directories directories
 RUN mkdir -p \
     ${NPM_CONFIG_PREFIX}/bin \
     ${NPM_CONFIG_PREFIX}/lib \
-    /home/pi/.pi/agent
+    /home/pi/.pi/agent \
+    /home/pi/.pi/agent-sessions
+
+# Persistent sessions
+VOLUME /home/pi/.pi/agent-sessions
 
 # Install pi globally
 RUN npm install -g --ignore-scripts @earendil-works/pi-coding-agent
@@ -46,7 +51,8 @@ RUN npm install -g --ignore-scripts \
     pi-web-access \
     @juicesharp/rpiv-ask-user-question
 
-# Configure global models & settings
+# Configure system prompt, global models & settings
+COPY --chown=pi:pi SYSTEM.md /home/pi/.pi/agent/SYSTEM.md
 COPY --chown=pi:pi models.json /home/pi/.pi/agent/models.json
 COPY --chown=pi:pi settings.json /home/pi/.pi/agent/settings.json
 COPY --chown=pi:pi web-search.json /home/pi/.pi/agent/web-search.json
