@@ -6,7 +6,7 @@ THIS_DIR=$( cd -- "$( dirname -- "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )
 PI_IMAGE=pi-sandbox
 PI_SESSIONS_VOLUME=pi-sessions
 GCLOUD_HOME="$HOME/.config/gcloud"
-BIFROST_KEY_FILE="$HOME/.config/bifrost/config"
+BIFROST_KEY_FILE="$HOME/.config/bifrost/creds"
 
 fatal() { echo "pi-vertex: $*" >&2; exit 1; }
 
