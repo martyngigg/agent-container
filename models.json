@@ -11,25 +11,46 @@
       },
       "models": [
         {
-          "id": "vllm/unsloth/Qwen3.8-27B-FP8",
-          "name": "Qwen 3.8 27B FP8 (PPD/vLLM)",
+          "id": "vllm/Tech2wild/Qwen4-35B-A3B-W4A16-FP8PLE",
+          "name": "Qwen 4 35B FP8PLE (vLLM)",
           "reasoning": true,
-          "input": ["text"],
+          "input": ["text", "image"],
           "thinkingLevelMap": {
-            "off": "none",
-            "minimal": "minimal",
+            "off": null,
+            "minimal": null,
             "low": "low",
-            "medium": "medium",
+            "medium": null,
             "high": "high",
             "xhigh": "xhigh",
-            "max": "max"
+            "max": "high"
           },
-          "contextWindow": 262144,
+          "contextWindow": 1048576,
           "maxTokens": 65536,
           "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 },
           "compat": {
             "supportsReasoningEffort": true
           }
+        },
+        {
+          "id": "vllm/lued/Qwen3.8-27B-INT8-W8A16-MTP",
+          "name": "Qwen 3.8 27B INT8 MTP (vLLM)",
+          "reasoning": true,
+          "input": ["text", "image"],
+          "compat": {
+            "supportsReasoningEffort": true
+          },
+          "thinkingLevelMap": {
+            "off": null,
+            "minimal": null,
+            "low": "low",
+            "medium": null,
+            "high": "high",
+            "xhigh": "xhigh",
+            "max": "high"
+          },
+          "contextWindow": 262144,
+          "maxTokens": 131072,
+          "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 }
         }
       ]
     }

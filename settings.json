@@ -1,6 +1,7 @@
 {
   "defaultProvider": "bifrost-ppd",
-  "defaultModel": "vllm/unsloth/Qwen3.8-27B-FP8",
+  "defaultModel": "vllm/Tech2wild/Qwen4-35B-A3B-W4A16-FP8PLE",
+  "defaultThinkingLevel": "low",
   "hideThinkingBlock": "true",
   "packages": [
     "npm:@twogiants/pi-anthropic-vertex",
