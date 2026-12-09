@@ -34,9 +34,6 @@ main() {
     if ! read -r BIFROST_API_KEY < "$BIFROST_KEY_FILE"; then
       BIFROST_API_KEY=$(cat "$BIFROST_KEY_FILE")
     fi
-    BIFROST_API_KEY=${BIFROST_API_KEY%%[[:space:]]*}
-    BIFROST_API_KEY=${BIFROST_API_KEY##*[[:space:]]}
-    [[ -n "$BIFROST_API_KEY" ]] || fatal "Bifrost API key file is empty: $BIFROST_KEY_FILE"
     export BIFROST_API_KEY
 
     # Google Cloud project from the *active* gcloud configuration
