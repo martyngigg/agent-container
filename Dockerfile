@@ -45,11 +45,14 @@ VOLUME /home/pi/.pi/agent-sessions
 # Install pi globally
 RUN npm install -g --ignore-scripts @earendil-works/pi-coding-agent
 
-# Install plugins globally (also need registering in settings.json)
+# Install npm plugins globally (also need registering in settings.json)
 RUN npm install -g --ignore-scripts \
     @twogiants/pi-anthropic-vertex \
     pi-web-access \
     @juicesharp/rpiv-ask-user-question
+
+# Install git-based plugins
+RUN pi install git:github.com/Pasarus/pi-isisllm
 
 # Configure system prompt, global models & settings
 COPY --chown=pi:pi SYSTEM.md /home/pi/.pi/agent/SYSTEM.md

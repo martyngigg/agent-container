@@ -6,7 +6,8 @@ THIS_DIR=$( cd -- "$( dirname -- "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )
 PI_IMAGE=pi-sandbox
 PI_SESSIONS_VOLUME=pi-sessions
 GCLOUD_HOME="$HOME/.config/gcloud"
-BIFROST_KEY_FILE="$HOME/.config/bifrost/creds"
+PPD_BIFROST_KEY_FILE="$HOME/.config/bifrost/creds"
+ISIS_LITELLM_KEY_FILE="$HOME/.config/isis-llm/creds"
 
 fatal() { echo "pi-vertex: $*" >&2; exit 1; }
 
@@ -29,12 +30,9 @@ main() {
         esac
     done
 
-    # Bifrost API key on host
-    [[ -f "$BIFROST_KEY_FILE" ]] || fatal "Bifrost API key file not found: $BIFROST_KEY_FILE"
-    if ! read -r BIFROST_API_KEY < "$BIFROST_KEY_FILE"; then
-      BIFROST_API_KEY=$(cat "$BIFROST_KEY_FILE")
-    fi
-    export BIFROST_API_KEY
+    # API keys on host
+    load_api_key "$PPD_BIFROST_KEY_FILE" BIFROST_API_KEY Bifrost
+    load_api_key "$ISIS_LITELLM_KEY_FILE" ISISLLM_API_KEY "Isis LiteLLM"
 
     # Google Cloud project from the *active* gcloud configuration
     ACTIVE_CONFIG=$(cat "$GCLOUD_HOME/active_config" 2>/dev/null || echo default)
@@ -51,6 +49,7 @@ main() {
     local docker_args=(
       --rm --interactive --tty
       -e BIFROST_API_KEY
+      -e ISISLLM_API_KEY
       -e GOOGLE_CLOUD_PROJECT
       -e GOOGLE_CLOUD_LOCATION
       -v "$PI_SESSIONS_VOLUME:/home/pi/.pi/agent-sessions"

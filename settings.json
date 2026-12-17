@@ -6,6 +6,7 @@
   "packages": [
     "npm:@twogiants/pi-anthropic-vertex",
     "npm:pi-web-access",
-    "npm:@juicesharp/rpiv-ask-user-question"
+    "npm:@juicesharp/rpiv-ask-user-question",
+    "git:github.com/Pasarus/pi-isisllm"
   ]
 }
