@@ -31,8 +31,9 @@ main() {
     done
 
     # API keys on host
-    load_api_key "$PPD_BIFROST_KEY_FILE" BIFROST_API_KEY Bifrost
-    load_api_key "$ISIS_LITELLM_KEY_FILE" ISISLLM_API_KEY "Isis LiteLLM"
+    BIFROST_API_KEY=$(cat "$PPD_BIFROST_KEY_FILE")
+    ISISLLM_API_KEY=$(cat "$ISIS_LITELLM_KEY_FILE")
+    export BIFROST_API_KEY ISISLLM_API_KEY
 
     # Google Cloud project from the *active* gcloud configuration
     ACTIVE_CONFIG=$(cat "$GCLOUD_HOME/active_config" 2>/dev/null || echo default)
